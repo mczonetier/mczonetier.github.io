@@ -3,9 +3,7 @@
     "kitName": "Основной тир лист",
     "tiers": {
       "HT1": [
-        "itzdeath",
-        "говнослона",
-        "говно говна"
+        "itzdeath"
       ],
       "LT1": [
         "freeway",
