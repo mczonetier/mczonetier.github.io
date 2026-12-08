@@ -168,13 +168,14 @@
   "mk": {
     "kitName": "МК",
     "tiers": {
-      "HT1": [],
+      "HT1": [
+        "vrt8",
+        "itzzvoted",
+        "manifold"
+      ],
       "LT1": [
         "Het straxa",
-        "Itzzvoted",
-        "Manifold",
-        "Mustafa",
-        "Vrt8"
+        "Mustafa"
       ],
       "HT2": [
         "Su1cide",
