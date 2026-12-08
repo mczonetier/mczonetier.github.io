@@ -719,6 +719,7 @@
       <button class="tab-btn" data-tab="mk" onclick="switchAdminTab('mk', this)">МК</button>
       <button class="tab-btn" data-tab="pe" onclick="switchAdminTab('pe', this)">РЕ</button>
       <button class="tab-btn" data-tab="clans" onclick="switchAdminTab('clans', this)">Топ кланов</button>
+      <button class="tab-btn" data-tab="staff" onclick="switchAdminTab('staff', this)">Админы и Спонсоры</button>
     </div>
     <input class="input search-input" id="search-input" type="text" placeholder="Поиск игрока или клана..." oninput="renderEditor()">
   </div>
@@ -770,6 +771,45 @@
     </div>
   </div>
 
+
+  <!-- Add Staff & Sponsor Cards -->
+  <div class="card hidden" id="add-staff-card">
+    <div class="card-header">
+      <div class="card-title">Добавить во вкладку «Админы» (создатель, совладелец, тестер)</div>
+    </div>
+    <div class="form-grid" style="margin-bottom: 18px;">
+      <div class="field">
+        <label for="staff-role">Роль</label>
+        <select class="select" id="staff-role">
+          <option value="Совладелец">Совладелец</option>
+          <option value="Тестер">Тестер</option>
+          <option value="Создатель">Создатель</option>
+          <option value="Админ">Админ</option>
+        </select>
+      </div>
+      <div class="field" style="grid-column: span 2;">
+        <label for="staff-name">Ник и контакты (например: vrt8 (MK) @vrtiy)</label>
+        <input class="input" id="staff-name" type="text" placeholder="Ник (режимы) @telegram" onkeydown="if(event.key==='Enter') addStaff()">
+      </div>
+      <div class="field">
+        <button class="btn btn-primary" onclick="addStaff()">+ Добавить</button>
+      </div>
+    </div>
+
+    <div class="card-header" style="margin-top: 8px; padding-top: 14px; border-top: 1px solid rgba(168, 85, 247, 0.25);">
+      <div class="card-title">Добавить во вкладку «Спонсоры»</div>
+    </div>
+    <div class="form-grid">
+      <div class="field" style="grid-column: span 2;">
+        <label for="sponsor-name">Ник спонсора (можно несколько через запятую)</label>
+        <input class="input" id="sponsor-name" type="text" placeholder="Например: KVANTYM544" onkeydown="if(event.key==='Enter') addSponsor()">
+      </div>
+      <div class="field">
+        <button class="btn btn-primary" onclick="addSponsor()">+ Добавить спонсора</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Editor Area -->
   <div id="editor-area"></div>
 </div>
@@ -806,36 +846,31 @@
   "main": {
     "kitName": "Основной тир лист",
     "tiers": {
-      "HT1": [
-        "itzdeath"
-      ],
+      "HT1": [],
       "LT1": [
         "freeway",
         "ionlyloveso2",
         "itzkaracb",
         "zxcwendik",
-        "lob3ik"
+        "lob3ik",
+        "Shul1111",
+        "Gallar",
+        "Milionerpati",
+        "itzdeath"
       ],
       "HT2": [
         "Defi",
         "lolik34",
-        "milionerpati",
-        "Gallar",
-        "last1tauches"
+        "last1tauches",
+        "Harn1zes",
+        "Tamioka_71к",
+        "Boost",
+        "Tgrinches"
       ],
       "LT2": [
-        "xnomercy",
-        "zertupko",
-        "Shul1111",
-        "GhostyClaw",
         "Bendy_Demonik",
-        "xCrinale",
         "Dixa2234",
-        "roni_Bro8610",
-        "YK_EVERON",
-        "npaum",
-        "SKARLETT_",
-        "Tamioka_71к"
+        "npaum"
       ],
       "HT3": [
         "Makcuph",
@@ -851,9 +886,7 @@
         "SenatorPandaGL",
         "Immorta1",
         "GOBLIN9997915",
-        "boost",
         "lordtop1gg",
-        "Harn1zes",
         "ryri999",
         "Kram1xk",
         "xPrince",
@@ -868,7 +901,8 @@
         "morall4845",
         "Pramiik",
         "NefriksRec",
-        "qhqIh99282"
+        "qhqIh99282",
+        "Harn1zes"
       ],
       "LT3": [
         "k7nax",
@@ -877,7 +911,6 @@
         "1NDIVIDUALNOCTb",
         "mohop991",
         "Iyuhb14",
-        "tgriches",
         "tpehepbkm",
         "ZloyLesh1",
         "kaserat1",
@@ -909,7 +942,8 @@
         "kwistix",
         "Sekdu",
         "sulfr1k",
-        "Itzaskarsotka7"
+        "Itzaskarsotka7",
+        "polijar"
       ],
       "HT5": [
         "villa20",
@@ -917,7 +951,6 @@
         "rcvhvh3"
       ],
       "LT5": [
-        "0RHH0",
         "Nitroid19",
         "Sounpaiz2987",
         "VexedAcron71627"
@@ -939,22 +972,21 @@
         "Sonixxxahn69",
         "heicer",
         "Z1LIAR",
-        "fihtich",
         "kvantym544",
         "ger01n",
         "granddroptop351",
         "itzkawaii",
-        "xfobiya "
+        "xfobiya ",
+        "ItzKPYLLI1TEJIb",
+        "Ferty1ll"
       ],
       "RHT2": [
         "Sait671616266262",
         "Poludurok",
         "xpolner",
-        "Ferty1ll",
         "parazit",
         "davidkai1",
         "Spooux",
-        "ItzKPYLLI1TEJIb",
         "x0phett",
         "mawe12345",
         "CUBERENITET"
@@ -965,44 +997,53 @@
         "akki4ka",
         "soobscurity",
         "posedeet",
-        "xpolner",
         "murka1",
         "truekoto",
-        "whalesk197767"
+        "whalesk197767",
+        "roni_Bro8610",
+        "YK_EVERON",
+        "xCrinale",
+        "zertupko",
+        "GhostyClaw",
+        "SKARLETT_"
       ]
     }
   },
   "mk": {
     "kitName": "МК",
     "tiers": {
-      "HT1": [],
+      "HT1": [
+        "vrt8",
+        "itzzvoted",
+        "manifold"
+      ],
       "LT1": [
         "Het straxa",
-        "Itzzvoted",
-        "Manifold",
-        "Mustafa",
-        "Vrt8"
+        "Mustafa"
       ],
       "HT2": [
-        "Anopko",
         "Su1cide",
-        "Lik1za"
+        "Lik1za",
+        "W1zzerry",
+        "garm0ny"
       ],
       "LT2": [
-        "W1zzerry",
-        "Zhaba",
         "Ttexe",
         "Itzcojio",
-        "Gabimaru777"
+        "zhaba_v_bolote"
       ],
       "HT3": [
         "Sv1nota",
         "Xxxdodoxxx",
-        "Hag1scoco"
+        "Hag1scoco",
+        "gabimaru777",
+        "TOKHA_88009718"
       ],
       "LT3": [
         "Devael",
-        "Sabanay"
+        "Sabanay",
+        "retpol221",
+        "ORRNO"
       ],
       "HT4": [
         "Itz behu"
@@ -1010,7 +1051,9 @@
       "LT4": [],
       "HT5": [],
       "LT5": [],
-      "RHT1": [],
+      "RHT1": [
+        "poludurok"
+      ],
       "RLT1": [
         "Rattan"
       ],
@@ -1024,14 +1067,22 @@
       "HT1": [
         "Fintich"
       ],
-      "LT1": [],
-      "HT2": [],
+      "LT1": [
+        "xnomercy",
+        "Kosmosebet",
+        "Yk_everon",
+        "Kram1x"
+      ],
+      "HT2": [
+        "Lotop1290"
+      ],
       "LT2": [
         "sfjaks"
       ],
       "HT3": [],
       "LT3": [
-        "Itzaskarsotka7"
+        "Itzaskarsotka7",
+        "polijar"
       ],
       "HT4": [],
       "LT4": [],
@@ -1064,38 +1115,32 @@
     },
     {
       "rank": 4,
-      "name": "master",
-      "leader": "vrt8",
-      "disbanded": false
-    },
-    {
-      "rank": 5,
       "name": "nezavisimostb",
       "leader": "lotop1290",
       "disbanded": false
     },
     {
+      "rank": 5,
+      "name": "Karateli",
+      "leader": "Tyfka24",
+      "disbanded": false
+    },
+    {
       "rank": 6,
+      "name": "master",
+      "leader": "vrt8",
+      "disbanded": false
+    },
+    {
+      "rank": 7,
       "name": "ghostempair",
       "leader": "yuruma",
       "disbanded": false
     },
     {
-      "rank": 7,
+      "rank": 8,
       "name": "BHNMAHNE",
       "leader": "dannechka",
-      "disbanded": false
-    },
-    {
-      "rank": 8,
-      "name": "wd",
-      "leader": "Dher4ik",
-      "disbanded": false
-    },
-    {
-      "rank": 9,
-      "name": "aisberg",
-      "leader": "kvantym",
       "disbanded": false
     },
     {
@@ -1118,10 +1163,45 @@
     },
     {
       "disbandedRank": 4,
+      "name": "aisberg",
+      "leader": "kvantym",
+      "disbanded": true
+    },
+    {
+      "disbandedRank": 5,
       "name": "svoboda",
       "leader": "laska001",
       "disbanded": true
+    },
+    {
+      "disbandedRank": 6,
+      "name": "wd",
+      "leader": "Dher4ik",
+      "disbanded": true
+    },
+    {
+      "disbandedRank": 7,
+      "name": "Atlant",
+      "leader": "Ta1lering",
+      "disbanded": true
     }
+  ],
+  "admins": [
+    {
+      "role": "Создатель",
+      "name": "CUBERENITET"
+    },
+    {
+      "role": "Тестер",
+      "name": "ionlyloveso2 (MK,PE,PC) @laponyprime"
+    },
+    {
+      "role": "Тестер",
+      "name": "vrt8 (MK) @vrtiy"
+    }
+  ],
+  "sponsors": [
+    "KVANTYM544"
   ]
 };
 
@@ -1242,6 +1322,7 @@
       const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
       if (res.ok) {
         DATA = await res.json();
+        ensureMetaDefaults();
         renderEditor();
       }
     } catch (_) {
@@ -1296,6 +1377,7 @@
       fileSha = json.sha;
       const decoded = base64ToUtf8(json.content);
       DATA = JSON.parse(decoded);
+      ensureMetaDefaults();
 
       saveConfigLocal(repo, branch, token);
       setConnectedState(true, repo);
@@ -1383,10 +1465,12 @@
     btn.classList.add('active');
 
     const isClans = tabKey === 'clans';
-    document.getElementById('add-player-card').classList.toggle('hidden', isClans);
+    const isStaff = tabKey === 'staff';
+    document.getElementById('add-player-card').classList.toggle('hidden', isClans || isStaff);
     document.getElementById('add-clan-card').classList.toggle('hidden', !isClans);
+    document.getElementById('add-staff-card').classList.toggle('hidden', !isStaff);
 
-    if (!isClans && DATA[tabKey]) {
+    if (!isClans && !isStaff && DATA[tabKey]) {
       document.getElementById('add-kit-label').textContent = DATA[tabKey].kitName;
     }
     renderEditor();
@@ -1544,6 +1628,90 @@
     showToast(`Клан ${removed.name} удалён`, 'ok');
   }
 
+
+  function ensureMetaDefaults() {
+    if (!Array.isArray(DATA.admins)) {
+      DATA.admins = [
+        { role: 'Создатель', name: 'CUBERENITET' },
+        { role: 'Тестер', name: 'ionlyloveso2 (MK,PE,PC) @laponyprime' },
+        { role: 'Тестер', name: 'vrt8 (MK) @vrtiy' }
+      ];
+    }
+    if (!Array.isArray(DATA.sponsors)) {
+      DATA.sponsors = ['KVANTYM544'];
+    }
+  }
+
+  function addStaff() {
+    ensureMetaDefaults();
+    const role = document.getElementById('staff-role').value;
+    const name = document.getElementById('staff-name').value.trim();
+    if (!name) {
+      showToast('Введите ник или контакт', 'warn');
+      return;
+    }
+    DATA.admins.push({ role, name });
+    document.getElementById('staff-name').value = '';
+    markDirty(1);
+    renderEditor();
+    showToast(`Добавлен (${role}): ${name}`, 'ok');
+  }
+
+  function moveStaff(index, dir) {
+    const target = index + dir;
+    if (target < 0 || target >= DATA.admins.length) return;
+    [DATA.admins[index], DATA.admins[target]] = [DATA.admins[target], DATA.admins[index]];
+    markDirty(1);
+    renderEditor();
+  }
+
+  function deleteStaff(index) {
+    const removed = DATA.admins.splice(index, 1)[0];
+    markDirty(1);
+    renderEditor();
+    showToast(`Удалён: ${removed.name}`, 'ok');
+  }
+
+  function addSponsor() {
+    ensureMetaDefaults();
+    const raw = document.getElementById('sponsor-name').value;
+    const nicks = raw.split(',').map(s => s.trim()).filter(Boolean);
+    if (nicks.length === 0) {
+      showToast('Введите ник спонсора', 'warn');
+      return;
+    }
+    let added = 0;
+    nicks.forEach(nick => {
+      if (DATA.sponsors.some(s => s.toLowerCase() === nick.toLowerCase())) {
+        showToast(`${nick} уже в списке спонсоров`, 'warn');
+        return;
+      }
+      DATA.sponsors.push(nick);
+      added++;
+    });
+    if (added > 0) {
+      document.getElementById('sponsor-name').value = '';
+      markDirty(added);
+      renderEditor();
+      showToast(`Добавлено спонсоров: ${added}`, 'ok');
+    }
+  }
+
+  function moveSponsor(index, dir) {
+    const target = index + dir;
+    if (target < 0 || target >= DATA.sponsors.length) return;
+    [DATA.sponsors[index], DATA.sponsors[target]] = [DATA.sponsors[target], DATA.sponsors[index]];
+    markDirty(1);
+    renderEditor();
+  }
+
+  function deleteSponsor(index) {
+    const removed = DATA.sponsors.splice(index, 1)[0];
+    markDirty(1);
+    renderEditor();
+    showToast(`Спонсор ${removed} удалён`, 'ok');
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
@@ -1555,6 +1723,62 @@
   function renderEditor() {
     const area = document.getElementById('editor-area');
     const query = document.getElementById('search-input').value.trim().toLowerCase();
+
+    if (currentTab === 'staff') {
+      ensureMetaDefaults();
+      let html = '<div class="retired-divider">Админы, совладельцы и тестеры</div><div class="clans-list" style="margin-bottom: 18px;">';
+      const filteredAdmins = DATA.admins
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => !query || item.name.toLowerCase().includes(query) || item.role.toLowerCase().includes(query));
+
+      if (filteredAdmins.length === 0) {
+        html += '<div class="card" style="padding: 12px 16px; color: rgba(216,180,254,0.6);">Список пуст</div>';
+      } else {
+        filteredAdmins.forEach(({ item, idx }) => {
+          html += `
+            <div class="clan-row">
+              <div class="clan-info">
+                <div class="clan-rank-badge" style="width: auto; padding: 0 10px; font-size: 11px;">${escapeHtml(item.role)}</div>
+                <div class="clan-meta-name">${escapeHtml(item.name)}</div>
+              </div>
+              <div class="clan-controls">
+                <button class="btn btn-sm" onclick="moveStaff(${idx}, -1)" title="Выше">▲</button>
+                <button class="btn btn-sm" onclick="moveStaff(${idx}, 1)" title="Ниже">▼</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteStaff(${idx})">Удалить</button>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      html += '</div><div class="retired-divider">Спонсоры</div><div class="clans-list">';
+      const filteredSponsors = DATA.sponsors
+        .map((name, idx) => ({ name, idx }))
+        .filter(({ name }) => !query || name.toLowerCase().includes(query));
+
+      if (filteredSponsors.length === 0) {
+        html += '<div class="card" style="padding: 12px 16px; color: rgba(216,180,254,0.6);">Спонсоров нет</div>';
+      } else {
+        filteredSponsors.forEach(({ name, idx }) => {
+          html += `
+            <div class="clan-row">
+              <div class="clan-info">
+                <div class="clan-rank-badge">#${idx + 1}</div>
+                <div class="clan-meta-name">${escapeHtml(name)}</div>
+              </div>
+              <div class="clan-controls">
+                <button class="btn btn-sm" onclick="moveSponsor(${idx}, -1)" title="Выше">▲</button>
+                <button class="btn btn-sm" onclick="moveSponsor(${idx}, 1)" title="Ниже">▼</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteSponsor(${idx})">Удалить</button>
+              </div>
+            </div>
+          `;
+        });
+      }
+      html += '</div>';
+      area.innerHTML = html;
+      return;
+    }
 
     if (currentTab === 'clans') {
       let html = '<div class="clans-list">';

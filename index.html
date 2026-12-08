@@ -616,7 +616,7 @@
 <div class="modal-overlay" id="admins-modal" onclick="closeModalOnBg(event, 'admins-modal')">
   <div class="modal-box">
     <div class="modal-title">Список админов и Тир тестеров</div>
-    <div class="modal-info">
+    <div class="modal-info" id="admins-modal-list">
       <div class="info-row"><span class="info-label">Создатель:</span><span class="info-val">CUBERENITET</span></div>
       <div class="info-row"><span class="info-label">Тестер:</span><span class="info-val">ionlyloveso2 (MK,PE,PC) @laponyprime</span></div>
       <div class="info-row"><span class="info-label">Тестер:</span><span class="info-val">vrt8 (MK) @vrtiy</span></div>
@@ -638,7 +638,7 @@
 <div class="modal-overlay" id="sponsors-modal" onclick="closeModalOnBg(event, 'sponsors-modal')">
   <div class="modal-box">
     <div class="modal-title">Спонсоры</div>
-    <div class="modal-info">
+    <div class="modal-info" id="sponsors-modal-list">
       <div class="info-row" style="justify-content: center;"><span class="info-val">KVANTYM544</span></div>
     </div>
     <button class="close-btn" onclick="closeModal('sponsors-modal')">Закрыть</button>
@@ -1061,6 +1061,31 @@
     snowContainer.appendChild(flake);
   }
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderMetaModals() {
+    const adminsList = document.getElementById('admins-modal-list');
+    if (adminsList && Array.isArray(DATA.admins)) {
+      adminsList.innerHTML = DATA.admins.map(item =>
+        `<div class="info-row"><span class="info-label">${escapeHtml(item.role)}:</span><span class="info-val">${escapeHtml(item.name)}</span></div>`
+      ).join('');
+    }
+    const sponsorsList = document.getElementById('sponsors-modal-list');
+    if (sponsorsList && Array.isArray(DATA.sponsors)) {
+      sponsorsList.innerHTML = DATA.sponsors.length > 0
+        ? DATA.sponsors.map(name =>
+            `<div class="info-row" style="justify-content: center;"><span class="info-val">${escapeHtml(name)}</span></div>`
+          ).join('')
+        : '<div class="info-row" style="justify-content: center;"><span class="info-val">Пока нет спонсоров</span></div>';
+    }
+  }
+
   async function loadTierData() {
     try {
       const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
@@ -1073,6 +1098,7 @@
     } catch (err) {
       // Fallback на встроенные данные при локальном открытии (file://)
     }
+    renderMetaModals();
     renderContent('main', document.querySelector('.tab-btn[data-tab="main"]'));
   }
 

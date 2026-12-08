@@ -341,5 +341,22 @@
       "leader": "Ta1lering",
       "disbanded": true
     }
+  ],
+  "admins": [
+    {
+      "role": "Создатель",
+      "name": "CUBERENITET"
+    },
+    {
+      "role": "Тестер",
+      "name": "ionlyloveso2 (MK,PE,PC) @laponyprime"
+    },
+    {
+      "role": "Тестер",
+      "name": "vrt8 (MK) @vrtiy"
+    }
+  ],
+  "sponsors": [
+    "KVANTYM544"
   ]
 }
