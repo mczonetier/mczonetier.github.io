@@ -289,38 +289,38 @@
     },
     {
       "disbandedRank": 1,
-      "name": "wd",
-      "leader": "Dher4ik",
-      "disbanded": true
-    },
-    {
-      "disbandedRank": 2,
-      "name": "aisberg",
-      "leader": "kvantym",
-      "disbanded": true
-    },
-    {
-      "disbandedRank": 3,
       "name": "randar",
       "leader": "itzkrypLIIitelb",
       "disbanded": true
     },
     {
-      "disbandedRank": 4,
+      "disbandedRank": 2,
       "name": "topsword",
       "leader": "ferty11",
       "disbanded": true
     },
     {
-      "disbandedRank": 5,
+      "disbandedRank": 3,
       "name": "onlyxfans",
       "leader": "extremerozz",
       "disbanded": true
     },
     {
-      "disbandedRank": 6,
+      "disbandedRank": 4,
+      "name": "aisberg",
+      "leader": "kvantym",
+      "disbanded": true
+    },
+    {
+      "disbandedRank": 5,
       "name": "svoboda",
       "leader": "laska001",
+      "disbanded": true
+    },
+    {
+      "disbandedRank": 6,
+      "name": "wd",
+      "leader": "Dher4ik",
       "disbanded": true
     }
   ]
