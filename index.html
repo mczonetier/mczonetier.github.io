@@ -415,6 +415,7 @@
   .footer-actions {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 12px;
     margin-top: 32px;
   }
@@ -595,6 +596,7 @@
   <div class="footer-actions">
     <button class="footer-btn" id="btn-admins" onclick="openModal('admins-modal', this)">Админы</button>
     <button class="footer-btn" id="btn-links" onclick="openModal('links-modal', this)">Важные ссылки</button>
+    <button class="footer-btn" id="btn-sponsors" onclick="openModal('sponsors-modal', this)">Спонсоры</button>
   </div>
 </div>
 
@@ -617,7 +619,7 @@
     <div class="modal-info">
       <div class="info-row"><span class="info-label">Создатель:</span><span class="info-val">CUBERENITET</span></div>
       <div class="info-row"><span class="info-label">Тестер:</span><span class="info-val">ionlyloveso2 (MK,PE,PC) @laponyprime</span></div>
-      <div class="info-row"><span class="info-label">Тестер:</span><span class="info-val">vrt8 (MK,PE) @vrtiy</span></div>
+      <div class="info-row"><span class="info-label">Тестер:</span><span class="info-val">vrt8 (MK) @vrtiy</span></div>
     </div>
     <button class="close-btn" onclick="closeModal('admins-modal')">Закрыть</button>
   </div>
@@ -629,6 +631,17 @@
     <div class="modal-title">Важные ссылки</div>
     <a href="https://t.me/mczonetiers" target="_blank" rel="noopener noreferrer" class="tg-link">Telegram канал MCZone Tiers</a>
     <button class="close-btn" onclick="closeModal('links-modal')">Закрыть</button>
+  </div>
+</div>
+
+<!-- Модальное окно Спонсоры -->
+<div class="modal-overlay" id="sponsors-modal" onclick="closeModalOnBg(event, 'sponsors-modal')">
+  <div class="modal-box">
+    <div class="modal-title">Спонсоры</div>
+    <div class="modal-info">
+      <div class="info-row" style="justify-content: center;"><span class="info-val">KVANTYM444</span></div>
+    </div>
+    <button class="close-btn" onclick="closeModal('sponsors-modal')">Закрыть</button>
   </div>
 </div>
 
