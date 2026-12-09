@@ -573,6 +573,384 @@
     transform: scale(0.94);
     transition-duration: 0.1s;
   }
+
+  
+  /* Поиск, аватарки, сворачивание тиров и расширенный профиль */
+  .search-wrap {
+    position: relative;
+    max-width: 420px;
+    margin: 0 auto 20px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 9px 36px 9px 34px;
+    border-radius: 12px;
+    border: 1px solid rgba(192, 132, 252, 0.3);
+    background: rgba(23, 15, 46, 0.72);
+    backdrop-filter: blur(10px);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .search-input::placeholder {
+    color: rgba(216, 180, 254, 0.55);
+  }
+
+  .search-input:focus {
+    border-color: #bae6fd;
+    box-shadow: 0 0 14px rgba(186, 230, 253, 0.28);
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(147, 51, 234, 0.35);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .search-clear.hidden {
+    display: none;
+  }
+
+  .player-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .player-avatar {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    image-rendering: pixelated;
+    background: rgba(168, 85, 247, 0.25);
+  }
+
+  .player-avatar-fallback {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.6), rgba(56, 189, 248, 0.5));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .tier-expand-btn {
+    display: none;
+    width: 100%;
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px dashed rgba(192, 132, 252, 0.4);
+    background: rgba(46, 29, 89, 0.45);
+    color: #d8b4fe;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .tier-expand-btn:hover {
+    background: rgba(88, 28, 135, 0.55);
+    color: #ffffff;
+  }
+
+  .sheet-handle {
+    display: none;
+    width: 42px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(216, 180, 254, 0.45);
+    margin: 0 auto 14px;
+  }
+
+  .player-profile-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    text-align: left;
+  }
+
+  .modal-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    image-rendering: pixelated;
+    border: 1px solid rgba(192, 132, 252, 0.5);
+    background: rgba(46, 29, 89, 0.7);
+    flex-shrink: 0;
+  }
+
+  .player-profile-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .copy-nick-btn {
+    background: rgba(147, 51, 234, 0.35);
+    border: 1px solid rgba(192, 132, 252, 0.45);
+    color: #e9d5ff;
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .copy-nick-btn:hover {
+    background: rgba(147, 51, 234, 0.65);
+    border-color: #bae6fd;
+    color: #ffffff;
+  }
+
+  .info-row.current-mode {
+    border-color: rgba(186, 230, 253, 0.65);
+    background: rgba(88, 28, 135, 0.55);
+  }
+
+  /* Мобильная оптимизация (360px–640px), ПК остаётся прежним */
+  @media (max-width: 640px) {
+    body {
+      padding: 0 10px 44px;
+    }
+
+    .sticky-top-panel {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      margin: 0 -10px 14px;
+      padding: 12px 12px 10px;
+      background: rgba(13, 7, 29, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.25);
+    }
+
+    .header {
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+
+    /* Segmented Controls */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(23, 15, 46, 0.9);
+      border: 1px solid rgba(192, 132, 252, 0.22);
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 8px 4px;
+      font-size: 11px;
+      line-height: 1.15;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active:hover,
+    .tab-btn.btn-eject {
+      transform: none !important;
+    }
+
+    .search-wrap {
+      margin-bottom: 0;
+    }
+
+    .search-input {
+      padding: 8px 34px 8px 32px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    /* Компактные карточки тиров с цветным бейджем в левом верхнем углу */
+    .tier-list {
+      gap: 10px;
+    }
+
+    .tier-row {
+      flex-direction: column;
+      min-height: auto;
+      padding: 10px;
+      border-radius: 14px;
+    }
+
+    .tier-label {
+      width: auto;
+      align-self: flex-start;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      border-right: none;
+      margin-bottom: 9px;
+    }
+
+    .tier-players {
+      padding: 0;
+      gap: 8px;
+    }
+
+    .player-card {
+      min-height: 38px;
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+      gap: 8px;
+    }
+
+    .player-card.mobile-hidden {
+      display: none;
+    }
+
+    .tier-row.expanded .player-card.mobile-hidden {
+      display: inline-flex;
+    }
+
+    .tier-expand-btn {
+      display: block;
+    }
+
+    .retired-spacer {
+      height: 10px;
+    }
+
+    .clan-card {
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .clan-left {
+      gap: 10px;
+    }
+
+    .clan-rank {
+      width: 34px;
+      height: 34px;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .clan-name {
+      font-size: 14px;
+    }
+
+    .clan-leader {
+      font-size: 11.5px;
+    }
+
+    .footer-actions {
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .footer-btn {
+      min-height: 40px;
+      padding: 9px 12px;
+      font-size: 12px;
+      flex: 1 1 auto;
+      max-width: 165px;
+    }
+
+    /* Bottom Sheet для профиля игрока на мобильных */
+    .modal-overlay.bottom-sheet-overlay {
+      align-items: flex-end;
+      padding: 0;
+    }
+
+    .modal-box.bottom-sheet-box {
+      max-width: 100%;
+      border-radius: 22px 22px 0 0;
+      border-bottom: none;
+      padding: 12px 18px 26px;
+      transform: translateY(100%) !important;
+      opacity: 1 !important;
+      transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1) !important;
+    }
+
+    .modal-overlay.bottom-sheet-overlay.open .modal-box.bottom-sheet-box {
+      transform: translateY(0) !important;
+    }
+
+    .sheet-handle {
+      display: block;
+    }
+
+    .modal-overlay:not(.bottom-sheet-overlay) {
+      padding: 14px;
+    }
+
+    .modal-overlay:not(.bottom-sheet-overlay) .modal-box {
+      padding: 18px 16px;
+      border-radius: 16px;
+    }
+
+    .info-row {
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+    }
+
+    .info-val {
+      word-break: break-word;
+    }
+  }
 </style>
 </head>
 <body>
@@ -580,15 +958,23 @@
 <div id="snow-container"></div>
 
 <div class="container">
-  <div class="header">
-    <h1>MC tierlist</h1>
-  </div>
+  <div class="sticky-top-panel">
+    <div class="header">
+      <h1>MC tierlist</h1>
+    </div>
 
-  <div class="tabs">
-    <button class="tab-btn" data-tab="mk">МК</button>
-    <button class="tab-btn active" data-tab="main">Основной тир лист</button>
-    <button class="tab-btn" data-tab="pe">РЕ</button>
-    <button class="tab-btn" data-tab="clans">Топ кланов</button>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn" data-tab="mk">МК</button>
+      <button class="tab-btn active" data-tab="main">Основной тир лист</button>
+      <button class="tab-btn" data-tab="pe">РЕ</button>
+      <button class="tab-btn" data-tab="clans">Топ кланов</button>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="player-search" class="search-input" placeholder="Поиск игрока или клана..." autocomplete="off">
+      <button type="button" id="search-clear" class="search-clear hidden" aria-label="Сбросить поиск">×</button>
+    </div>
   </div>
 
   <div id="content-area"></div>
@@ -600,11 +986,17 @@
   </div>
 </div>
 
-<!-- Модальное окно игрока -->
-<div class="modal-overlay" id="player-modal" onclick="closeModalOnBg(event, 'player-modal')">
-  <div class="modal-box">
-    <div class="modal-title" id="modal-player-name">Ник игрока</div>
-    <div class="modal-info">
+<!-- Модальное окно игрока (Desktop Modal / Mobile Bottom Sheet) -->
+<div class="modal-overlay bottom-sheet-overlay" id="player-modal" onclick="closeModalOnBg(event, 'player-modal')">
+  <div class="modal-box bottom-sheet-box" id="player-modal-box">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="player-profile-head">
+      <div class="player-profile-meta">
+        <div class="modal-title" id="modal-player-name" style="margin-bottom: 6px; text-align: left;">Ник игрока</div>
+        <button type="button" class="copy-nick-btn" id="copy-nick-btn" onclick="copyPlayerNick()">Копировать ник</button>
+      </div>
+    </div>
+    <div class="modal-info" id="modal-player-all-ranks">
       <div class="info-row"><span class="info-label">Кит:</span><span class="info-val" id="modal-player-kit">—</span></div>
       <div class="info-row"><span class="info-label">Тир:</span><span class="info-val" id="modal-player-tier">—</span></div>
     </div>
@@ -650,115 +1042,367 @@
   const RETIRED_ORDER = ['RHT1', 'RLT1', 'RHT2', 'RLT2'];
 
   let DATA = {
-    main: {
-      kitName: 'Основной тир лист',
-      tiers: {
-        HT1: ['itzdeath' ],
-        LT1: ['freeway', 'ionlyloveso2', 'itzkaracb', 'zxcwendik', 'lob3ik' ],
-        HT2: [
-          'Defi', 'lolik34', 'milionerpati', 'Gallar',
-        'last1tauches'
-        ],
-        LT2: [
-          'xnomercy', 'zertupko', 'Shul1111', 'GhostyClaw', 'Bendy_Demonik',
-          'xCrinale', 'Dixa2234', 'roni_Bro8610', 'YK_EVERON', 'npaum',
-          'SKARLETT_', 'Tamioka_71к'
-        ],
-        HT3: [
-          'Makcuph', 'kosmosebet', 'Dher4ik', 'Tyfka24', 'Alk0golik',
-          'murtik17', 'Derzkiy01', 'Camorodok117', 'itzzvoted', 'Elegant',
-          'SenatorPandaGL', 'Immorta1', 'GOBLIN9997915', 'boost', 'lordtop1gg',
-          'Harn1zes', 'ryri999', 'Kram1xk', 'xPrince', 'KowalskiyZ',
-          'king777king', 'CoolBuffalo2183', 'ItzAnkama', 'Dierassha',
-          'leonproturbo', 'rattan', 'sahsapro793', 'morall4845', 'Pramiik',
-          'NefriksRec', 'qhqIh99282'
-        ],
-        LT3: [
-          'k7nax', 'angelbeza', 'wdjr', '1NDIVIDUALNOCTb', 'mohop991',
-          'Iyuhb14', 'tgriches', 'tpehepbkm', 'ZloyLesh1', 'kaserat1',
-          'imterno', 'mmemdemss', 'mon1xxxz', 'Ckpbltn0stb', 'SPONSORXX',
-          'XPOMOCOMbI', 'almaz120509', 'sfjaks'
-        ],
-        HT4: [
-          'Marssssik06', 'xazprom', 'cageytvink', 'itzMotexx',
-          'ItsAzadKing1', 'huqzxcc', 'goblinik', 'ronnan13'
-        ],
-        LT4: [
-          'SOSALDO', 'folkfok123', 'LerFlayarF8', 'Diferqq',
-          'v0r10rxd', 'kwistix', 'Sekdu', 'sulfr1k', 'Itzaskarsotka7'
-        ],
-        HT5: ['villa20', 'Kamera_men_vip', 'rcvhvh3'],
-        LT5: ['0RHH0', 'Nitroid19', 'Sounpaiz2987', 'VexedAcron71627'],
-        RHT1: ['N1ck154', 'Extremerozz', 'SonicLive67', 'AntrIm78', 'Pcevdo', 'He0Cnopumoctb', 'Chepupa'],
-        RLT1: [
-          'Chezik_', 'wekrona', 'DozzaHub', 'Dutiqwip24', 'Sonixxxahn69',
-          'heicer', 'Z1LIAR', 'fihtich', 'kvantym544', 'ger01n',
-          'granddroptop351', 'itzkawaii', 'xfobiya '
-        ],
-        RHT2: [
-          'Sait671616266262', 'Poludurok', 'xpolner',
-          'Ferty1ll', 'parazit', 'davidkai1', 'Spooux', 'ItzKPYLLI1TEJIb', 'x0phett', 'mawe12345', 'CUBERENITET'
-        ],
-        RLT2: [
-          'mawe12345', 'ggtoporik', 'akki4ka', 'soobscurity', 'posedeet',
-          'xpolner', 'murka1', 'truekoto', 'whalesk197767'
-        ]
-      }
+  "main": {
+    "kitName": "Основной тир лист",
+    "tiers": {
+      "HT1": [],
+      "LT1": [
+        "freeway",
+        "ionlyloveso2",
+        "itzkaracb",
+        "zxcwendik",
+        "lob3ik",
+        "Shul1111",
+        "Gallar",
+        "Milionerpati",
+        "itzdeath"
+      ],
+      "HT2": [
+        "Defi",
+        "lolik34",
+        "last1tauches",
+        "Harn1zes",
+        "Tamioka_71к",
+        "Boost",
+        "sl1bost"
+      ],
+      "LT2": [
+        "Bendy_Demonik",
+        "Dixa2234",
+        "npaum",
+        "tgrinches"
+      ],
+      "HT3": [
+        "Makcuph",
+        "kosmosebet",
+        "Dher4ik",
+        "Tyfka24",
+        "Alk0golik",
+        "murtik17",
+        "Derzkiy01",
+        "Camorodok117",
+        "itzzvoted",
+        "Elegant",
+        "SenatorPandaGL",
+        "Immorta1",
+        "GOBLIN9997915",
+        "lordtop1gg",
+        "ryri999",
+        "Kram1xk",
+        "xPrince",
+        "KowalskiyZ",
+        "king777king",
+        "CoolBuffalo2183",
+        "ItzAnkama",
+        "Dierassha",
+        "leonproturbo",
+        "rattan",
+        "sahsapro793",
+        "morall4845",
+        "Pramiik",
+        "NefriksRec",
+        "qhqIh99282",
+        "Harn1zes"
+      ],
+      "LT3": [
+        "k7nax",
+        "angelbeza",
+        "wdjr",
+        "1NDIVIDUALNOCTb",
+        "mohop991",
+        "Iyuhb14",
+        "tpehepbkm",
+        "ZloyLesh1",
+        "kaserat1",
+        "imterno",
+        "mmemdemss",
+        "mon1xxxz",
+        "Ckpbltn0stb",
+        "SPONSORXX",
+        "XPOMOCOMbI",
+        "almaz120509",
+        "sfjaks"
+      ],
+      "HT4": [
+        "Marssssik06",
+        "xazprom",
+        "cageytvink",
+        "itzMotexx",
+        "huqzxcc",
+        "goblinik",
+        "ronnan13"
+      ],
+      "LT4": [
+        "SOSALDO",
+        "folkfok123",
+        "LerFlayarF8",
+        "Diferqq",
+        "v0r10rxd",
+        "kwistix",
+        "Sekdu",
+        "sulfr1k",
+        "Itzaskarsotka7",
+        "polijar"
+      ],
+      "HT5": [
+        "villa20",
+        "Kamera_men_vip",
+        "rcvhvh3"
+      ],
+      "LT5": [
+        "Nitroid19",
+        "Sounpaiz2987",
+        "VexedAcron71627"
+      ],
+      "RHT1": [
+        "N1ck154",
+        "Extremerozz",
+        "SonicLive67",
+        "AntrIm78",
+        "Pcevdo",
+        "He0Cnopumoctb",
+        "Chepupa"
+      ],
+      "RLT1": [
+        "Chezik_",
+        "wekrona",
+        "DozzaHub",
+        "Dutiqwip24",
+        "Sonixxxahn69",
+        "heicer",
+        "Z1LIAR",
+        "kvantym544",
+        "ger01n",
+        "granddroptop351",
+        "itzkawaii",
+        "xfobiya ",
+        "ItzKPYLLI1TEJIb",
+        "Ferty1ll"
+      ],
+      "RHT2": [
+        "Sait671616266262",
+        "Poludurok",
+        "xpolner",
+        "parazit",
+        "davidkai1",
+        "Spooux",
+        "x0phett",
+        "mawe12345",
+        "CUBERENITET"
+      ],
+      "RLT2": [
+        "mawe12345",
+        "ggtoporik",
+        "akki4ka",
+        "soobscurity",
+        "posedeet",
+        "murka1",
+        "truekoto",
+        "whalesk197767",
+        "roni_Bro8610",
+        "YK_EVERON",
+        "xCrinale",
+        "zertupko",
+        "GhostyClaw",
+        "SKARLETT_"
+      ]
+    }
+  },
+  "mk": {
+    "kitName": "МК",
+    "tiers": {
+      "HT1": [
+        "vrt8",
+        "itzzvoted",
+        "manifold"
+      ],
+      "LT1": [
+        "Het straxa",
+        "Mustafa"
+      ],
+      "HT2": [
+        "Su1cide",
+        "Lik1za",
+        "W1zzerry",
+        "garm0ny"
+      ],
+      "LT2": [
+        "Ttexe",
+        "Itzcojio",
+        "zhaba_v_bolote"
+      ],
+      "HT3": [
+        "Sv1nota",
+        "Xxxdodoxxx",
+        "Hag1scoco",
+        "gabimaru777",
+        "TOKHA_88009718"
+      ],
+      "LT3": [
+        "Devael",
+        "Sabanay",
+        "retpol221",
+        "ORRNO"
+      ],
+      "HT4": [
+        "Itz behu"
+      ],
+      "LT4": [],
+      "HT5": [],
+      "LT5": [],
+      "RHT1": [
+        "poludurok"
+      ],
+      "RLT1": [
+        "Rattan"
+      ],
+      "RHT2": [],
+      "RLT2": []
+    }
+  },
+  "pe": {
+    "kitName": "РЕ",
+    "tiers": {
+      "HT1": [
+        "Fintich"
+      ],
+      "LT1": [
+        "xnomercy",
+        "Kosmosebet",
+        "Yk_everon",
+        "Kram1x"
+      ],
+      "HT2": [
+        "Lotop1290"
+      ],
+      "LT2": [
+        "sfjaks"
+      ],
+      "HT3": [],
+      "LT3": [
+        "Itzaskarsotka7",
+        "polijar"
+      ],
+      "HT4": [],
+      "LT4": [],
+      "HT5": [],
+      "LT5": [],
+      "RHT1": [],
+      "RLT1": [],
+      "RHT2": [],
+      "RLT2": []
+    }
+  },
+  "clans": [
+    {
+      "rank": 1,
+      "name": "Conexxion",
+      "leader": "itzdeath",
+      "disbanded": false
     },
-    mk: {
-      kitName: 'МК',
-      tiers: {
-        HT1: [],
-        LT1: ['Het straxa', 'Itzzvoted', 'Manifold', 'Mustafa', 'Vrt8'],
-        HT2: ['Anopko', 'Su1cide', 'Lik1za'],
-        LT2: ['W1zzerry', 'Zhaba', 'Ttexe', 'Itzcojio', 'Gabimaru777'],
-        HT3: ['Sv1nota', 'Xxxdodoxxx', 'Hag1scoco'],
-        LT3: ['Devael', 'Sabanay'],
-        HT4: ['Itz behu'],
-        LT4: [],
-        HT5: [],
-        LT5: [],
-        RHT1: [],
-        RLT1: ['Rattan'],
-        RHT2: [],
-        RLT2: []
-      }
+    {
+      "rank": 2,
+      "name": "banana",
+      "leader": "wekrona",
+      "disbanded": false
     },
-    pe: {
-      kitName: 'РЕ',
-      tiers: {
-        HT1: ['Fintich'],
-        LT1: [],
-        HT2: [],
-        LT2: ['sfjaks'],
-        HT3: [],
-        LT3: ['Itzaskarsotka7'],
-        HT4: [],
-        LT4: [],
-        HT5: [],
-        LT5: [],
-        RHT1: [],
-        RLT1: [],
-        RHT2: [],
-        RLT2: []
-      }
+    {
+      "rank": 3,
+      "name": "kartelb",
+      "leader": "satyroh",
+      "disbanded": false
     },
-  clans: [
-    { rank: 1, name: 'Conexxion', leader: 'itzdeath', disbanded: false },
-    { rank: 2, name: 'banana', leader: 'wekrona', disbanded: false },
-    { rank: 3, name: 'kartelb', leader: 'satyroh', disbanded: false },
-    { rank: 4, name: 'master', leader: 'vrt8', disbanded: false },
-    { rank: 5, name: 'nezavisimostb', leader: 'lotop1290', disbanded: false },
-    { rank: 6, name: 'ghostempair', leader: 'yuruma', disbanded: false },
-    { rank: 7, name: 'BHNMAHNE', leader: 'dannechka', disbanded: false },
-    { rank: 8, name: 'wd', leader: 'Dher4ik', disbanded: false },
-    { rank: 9, name: 'aisberg', leader: 'kvantym', disbanded: false },
-    { disbandedRank: 1, name: 'randar', leader: 'itzkrypLIIitelb', disbanded: true },
-    { disbandedRank: 2, name: 'topsword', leader: 'ferty11', disbanded: true },
-    { disbandedRank: 3, name: 'onlyxfans', leader: 'extremerozz', disbanded: true },
-    { disbandedRank: 4, name: 'svoboda', leader: 'laska001', disbanded: true }
+    {
+      "rank": 4,
+      "name": "nezavisimostb",
+      "leader": "lotop1290",
+      "disbanded": false
+    },
+    {
+      "rank": 5,
+      "name": "Karateli",
+      "leader": "Tyfka24",
+      "disbanded": false
+    },
+    {
+      "rank": 6,
+      "name": "master",
+      "leader": "vrt8",
+      "disbanded": false
+    },
+    {
+      "rank": 7,
+      "name": "ghostempair",
+      "leader": "yuruma",
+      "disbanded": false
+    },
+    {
+      "rank": 8,
+      "name": "BHNMAHNE",
+      "leader": "dannechka",
+      "disbanded": false
+    },
+    {
+      "disbandedRank": 1,
+      "name": "randar",
+      "leader": "itzkrypLIIitelb",
+      "disbanded": true
+    },
+    {
+      "disbandedRank": 2,
+      "name": "topsword",
+      "leader": "ferty11",
+      "disbanded": true
+    },
+    {
+      "disbandedRank": 3,
+      "name": "onlyxfans",
+      "leader": "extremerozz",
+      "disbanded": true
+    },
+    {
+      "disbandedRank": 4,
+      "name": "aisberg",
+      "leader": "kvantym",
+      "disbanded": true
+    },
+    {
+      "disbandedRank": 5,
+      "name": "svoboda",
+      "leader": "laska001",
+      "disbanded": true
+    },
+    {
+      "disbandedRank": 6,
+      "name": "wd",
+      "leader": "Dher4ik",
+      "disbanded": true
+    },
+    {
+      "disbandedRank": 7,
+      "name": "Atlant",
+      "leader": "Ta1lering",
+      "disbanded": true
+    }
+  ],
+  "admins": [
+    {
+      "role": "Создатель",
+      "name": "CUBERENITET"
+    },
+    {
+      "role": "Тестер",
+      "name": "ionlyloveso2 (MK,PE,PC) @laponyprime"
+    },
+    {
+      "role": "Тестер",
+      "name": "vrt8 (MK) @vrtiy"
+    }
+  ],
+  "sponsors": [
+    "KVANTYM544"
   ]
-  };
+};
 
   let currentTab = 'main';
   let switchTimeout = null;
@@ -851,7 +1495,7 @@
       let html = '<div class="clans-list">';
       let addedSpacer = false;
 
-      DATA.clans.forEach(clan => {
+      DATA.clans.filter(clan => !searchQuery || clan.name.toLowerCase().includes(searchQuery) || clan.leader.toLowerCase().includes(searchQuery)).forEach(clan => {
         if (clan.disbanded) {
           if (!addedSpacer) {
             html += '<div class="retired-spacer"></div>';
@@ -952,24 +1596,116 @@
     }
   }
 
+  let searchQuery = '';
+  let currentModalNick = '';
+  const MOBILE_COLLAPSE_LIMIT = 8;
+
+  function avatarErrorFallback(img, nick) {
+    const span = document.createElement('span');
+    span.className = 'player-avatar-fallback';
+    span.textContent = (nick.trim()[0] || '?').toUpperCase();
+    img.replaceWith(span);
+  }
+
+  function toggleTierExpand(btn) {
+    const row = btn.closest('.tier-row');
+    if (!row) return;
+    const isExpanded = row.classList.toggle('expanded');
+    const hiddenCount = btn.dataset.count;
+    btn.textContent = isExpanded ? 'Свернуть' : `Показать всех (+${hiddenCount})`;
+  }
+
   function createTierRow(tier, players, kitName) {
-    const badges = players.map(player =>
-      `<div class="player-card" onclick="openPlayerModal('${player.replace(/'/g, "\\'")}', '${kitName}', '${tier}', this)">${player}</div>`
-    ).join('');
+    const filtered = searchQuery
+      ? players.filter(p => p.toLowerCase().includes(searchQuery))
+      : players;
+
+    if (searchQuery && filtered.length === 0) return '';
+
+    const shouldCollapse = !searchQuery && filtered.length > MOBILE_COLLAPSE_LIMIT;
+
+    const badges = filtered.map((player, idx) => {
+      const cleanNick = player.trim();
+      const hiddenCls = shouldCollapse && idx >= MOBILE_COLLAPSE_LIMIT ? ' mobile-hidden' : '';
+      const safeArg = cleanNick.replace(/'/g, "\\'");
+      return `<div class="player-card${hiddenCls}" onclick="openPlayerModal('${safeArg}', '${kitName}', '${tier}', this)">${escapeHtml(cleanNick)}</div>`;
+    }).join('');
+
+    const expandBtn = shouldCollapse
+      ? `<button type="button" class="tier-expand-btn" data-count="${filtered.length - MOBILE_COLLAPSE_LIMIT}" onclick="toggleTierExpand(this)">Показать всех (+${filtered.length - MOBILE_COLLAPSE_LIMIT})</button>`
+      : '';
 
     return `
       <div class="tier-row anim-card">
         <div class="tier-label ${tier.toLowerCase()}">${tier}</div>
         <div class="tier-players">${badges}</div>
+        ${expandBtn}
       </div>
     `;
   }
 
+  function findPlayerAllRanks(nick) {
+    const target = nick.trim().toLowerCase();
+    const modes = ['main', 'mk', 'pe'];
+    const allTiers = [...TIER_ORDER, ...RETIRED_ORDER];
+    return modes.map(modeKey => {
+      const modeData = DATA[modeKey];
+      if (!modeData || !modeData.tiers) return { kitName: modeKey, tier: '—' };
+      const foundTiers = [];
+      allTiers.forEach(t => {
+        const list = modeData.tiers[t] || [];
+        if (list.some(p => p.trim().toLowerCase() === target)) {
+          foundTiers.push(t);
+        }
+      });
+      return {
+        kitName: modeData.kitName,
+        tier: foundTiers.length > 0 ? foundTiers.join(', ') : '—'
+      };
+    });
+  }
+
   function openPlayerModal(name, kit, tier, triggerEl) {
-    document.getElementById('modal-player-name').textContent = name;
-    document.getElementById('modal-player-kit').textContent = kit;
-    document.getElementById('modal-player-tier').textContent = tier;
+    currentModalNick = name.trim();
+    document.getElementById('modal-player-name').textContent = currentModalNick;
+
+    const avatarEl = document.getElementById('modal-player-avatar');
+    avatarEl.src = `https://mc-heads.net/avatar/${encodeURIComponent(currentModalNick)}/64`;
+    avatarEl.onerror = function() {
+      this.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" rx="12" fill="#2e1d59"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#e9d5ff" font-family="sans-serif" font-size="26" font-weight="bold">' + (currentModalNick[0] || '?').toUpperCase() + '</text></svg>');
+    };
+
+    const copyBtn = document.getElementById('copy-nick-btn');
+    copyBtn.textContent = 'Копировать ник';
+
+    const ranks = findPlayerAllRanks(currentModalNick);
+    const listEl = document.getElementById('modal-player-all-ranks');
+    listEl.innerHTML = ranks.map(r => {
+      const isCurrent = r.kitName === kit;
+      return `<div class="info-row ${isCurrent ? 'current-mode' : ''}"><span class="info-label">${escapeHtml(r.kitName)}:</span><span class="info-val">${escapeHtml(r.tier)}</span></div>`;
+    }).join('');
+
     openModal('player-modal', triggerEl);
+  }
+
+  function copyPlayerNick() {
+    if (!currentModalNick) return;
+    const btn = document.getElementById('copy-nick-btn');
+    const done = () => {
+      btn.textContent = 'Скопировано ✓';
+      setTimeout(() => { btn.textContent = 'Копировать ник'; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(currentModalNick).then(done).catch(() => {});
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = currentModalNick;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      done();
+    }
   }
 
   // 2. Анимация в стиле iOS (Morph / Spring) из позиции нажатой кнопки и обратно в неё
@@ -992,6 +1728,14 @@
     const modal = document.getElementById(id);
     if (!modal) return;
     const box = modal.querySelector('.modal-box');
+
+    if (window.innerWidth <= 640 && modal.classList.contains('bottom-sheet-overlay')) {
+      box.style.transition = '';
+      box.style.transform = '';
+      box.style.opacity = '';
+      modal.classList.add('open');
+      return;
+    }
 
     if (triggerEl) {
       modalTriggerMap[id] = triggerEl;
@@ -1024,6 +1768,11 @@
 
     // Плавно сворачиваем обратно в координаты нажатой кнопки (scale(0.2), opacity: 0) и снимаем blur
     modal.classList.remove('open');
+    if (window.innerWidth <= 640 && modal.classList.contains('bottom-sheet-overlay')) {
+      box.style.transform = '';
+      box.style.opacity = '';
+      return;
+    }
     box.style.transform = `translate(${dx}px, ${dy}px) scale(0.2)`;
     box.style.opacity = '0';
   }
@@ -1101,6 +1850,103 @@
     renderMetaModals();
     renderContent('main', document.querySelector('.tab-btn[data-tab="main"]'));
   }
+
+
+  // Комета раз в 15–20 секунд
+  function spawnComet() {
+    const comet = document.createElement('div');
+    comet.className = 'comet';
+    comet.innerHTML = '<div class="comet-inner"><div class="comet-tail"></div><div class="comet-head"></div></div>';
+
+    const fromLeft = Math.random() > 0.35;
+    const startX = fromLeft ? -220 : window.innerWidth + 220;
+    const endX = fromLeft ? window.innerWidth + 260 : -260;
+    const startY = Math.random() * (window.innerHeight * 0.38);
+    const dropY = 180 + Math.random() * 240;
+    const endY = startY + dropY;
+
+    const angleRad = Math.atan2(endY - startY, endX - startX);
+    const angleDeg = (angleRad * 180) / Math.PI;
+    const duration = 1350 + Math.random() * 450;
+
+    document.body.appendChild(comet);
+
+    const anim = comet.animate([
+      { transform: `translate(${startX}px, ${startY}px) rotate(${angleDeg}deg)`, opacity: 0 },
+      { transform: `translate(${startX + (endX - startX) * 0.12}px, ${startY + dropY * 0.12}px) rotate(${angleDeg}deg)`, opacity: 1, offset: 0.12 },
+      { transform: `translate(${startX + (endX - startX) * 0.78}px, ${startY + dropY * 0.78}px) rotate(${angleDeg}deg)`, opacity: 0.95, offset: 0.78 },
+      { transform: `translate(${endX}px, ${endY}px) rotate(${angleDeg}deg)`, opacity: 0 }
+    ], {
+      duration,
+      easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+      fill: 'forwards'
+    });
+
+    anim.onfinish = () => comet.remove();
+  }
+
+  function scheduleNextComet() {
+    const delay = 15000 + Math.random() * 5000;
+    setTimeout(() => {
+      if (!document.hidden) spawnComet();
+      scheduleNextComet();
+    }, delay);
+  }
+
+  setTimeout(() => {
+    if (!document.hidden) spawnComet();
+    scheduleNextComet();
+  }, 3500);
+
+
+  const searchInputEl = document.getElementById('player-search');
+  const searchClearEl = document.getElementById('search-clear');
+
+  searchInputEl.addEventListener('input', () => {
+    searchQuery = searchInputEl.value.trim().toLowerCase();
+    searchClearEl.classList.toggle('hidden', !searchQuery);
+    renderContent(currentTab, document.querySelector(`.tab-btn[data-tab="${currentTab}"]`));
+  });
+
+  searchClearEl.addEventListener('click', () => {
+    searchInputEl.value = '';
+    searchQuery = '';
+    searchClearEl.classList.add('hidden');
+    renderContent(currentTab, document.querySelector(`.tab-btn[data-tab="${currentTab}"]`));
+  });
+
+  // Свайп вниз для закрытия Bottom Sheet на телефоне
+  (function initBottomSheetSwipe() {
+    const modal = document.getElementById('player-modal');
+    const box = document.getElementById('player-modal-box');
+    let startY = 0;
+    let deltaY = 0;
+    let dragging = false;
+
+    box.addEventListener('touchstart', (e) => {
+      if (window.innerWidth > 640 || !modal.classList.contains('open')) return;
+      startY = e.touches[0].clientY;
+      deltaY = 0;
+      dragging = true;
+      box.style.transition = 'none';
+    }, { passive: true });
+
+    box.addEventListener('touchmove', (e) => {
+      if (!dragging) return;
+      deltaY = Math.max(0, e.touches[0].clientY - startY);
+      box.style.transform = `translateY(${deltaY}px)`;
+    }, { passive: true });
+
+    box.addEventListener('touchend', () => {
+      if (!dragging) return;
+      dragging = false;
+      box.style.transition = '';
+      box.style.transform = '';
+      if (deltaY > 90) {
+        closeModal('player-modal');
+      }
+    });
+  })();
 
   loadTierData();
 </script>
