@@ -3,7 +3,6 @@
     "kitName": "Основной тир лист",
     "tiers": {
       "HT1": [
-        "Gallar",
         "Itzdeah",
         "Shull111"
       ],
@@ -12,7 +11,8 @@
         "ionlyloveso2",
         "lob3ik",
         "Milionerpati",
-        "Itzkaracb"
+        "Itzkaracb",
+        "gallar"
       ],
       "HT2": [
         "Defi",
