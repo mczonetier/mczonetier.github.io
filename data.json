@@ -2,13 +2,14 @@
   "main": {
     "kitName": "Основной тир лист",
     "tiers": {
-      "HT1": [],
+      "HT1": [
+        "Gallar"
+      ],
       "LT1": [
         "freeway",
         "ionlyloveso2",
         "lob3ik",
         "Shul1111",
-        "Gallar",
         "Milionerpati",
         "itzdeath",
         "Itzkaracb"
