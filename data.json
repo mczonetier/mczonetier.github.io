@@ -22,8 +22,7 @@
         "last1tauches",
         "Harn1zes",
         "Tamioka_71к",
-        "Boost",
-        "bendy_demonik"
+        "Boost"
       ],
       "LT2": [
         "Bendy_Demonik",
@@ -178,14 +177,13 @@
   "mk": {
     "kitName": "МК",
     "tiers": {
-      "HT1": [
-        "bendy_demonik"
-      ],
+      "HT1": [],
       "LT1": [
         "vrt8",
         "itzzvoted",
         "manifold",
-        "net_straha"
+        "net_straha",
+        "bendy_demonik"
       ],
       "HT2": [
         "Mustafa",
