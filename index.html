@@ -53,6 +53,23 @@
     margin: 0 auto;
     position: relative;
     z-index: 2;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sticky-top-panel {
+    display: contents;
+  }
+
+  .header { order: 1; }
+  .tabs { order: 2; }
+  .search-wrap { order: 3; width: 100%; }
+  #content-area { order: 4; }
+  .footer-actions { order: 5; }
+
+  .tab-icon,
+  .tab-short {
+    display: none;
   }
 
   .header {
@@ -584,11 +601,13 @@
 
   .search-icon {
     position: absolute;
-    left: 12px;
+    left: 13px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 13px;
-    opacity: 0.7;
+    width: 15px;
+    height: 15px;
+    color: #c084fc;
+    opacity: 0.85;
     pointer-events: none;
   }
 
@@ -752,22 +771,27 @@
     background: rgba(88, 28, 135, 0.55);
   }
 
-  /* Мобильная оптимизация (360px–640px), ПК остаётся прежним */
-  @media (max-width: 640px) {
+  /* Мобильная адаптация в стиле Telegram / AyuGram (до 768px), ПК остаётся прежним */
+  @media (max-width: 768px) {
     body {
-      padding: 0 10px 44px;
+      padding: 0 12px 96px;
+    }
+
+    .container {
+      display: block;
     }
 
     .sticky-top-panel {
+      display: block;
       position: sticky;
       top: 0;
       z-index: 50;
-      margin: 0 -10px 14px;
-      padding: 12px 12px 10px;
-      background: rgba(13, 7, 29, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(168, 85, 247, 0.25);
+      margin: 0 -12px 14px;
+      padding: 12px 14px 12px;
+      background: rgba(13, 7, 29, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(192, 132, 252, 0.18);
     }
 
     .header {
@@ -775,48 +799,102 @@
     }
 
     h1 {
-      font-size: 20px;
-      letter-spacing: 1px;
-    }
-
-    /* Segmented Controls */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 4px;
-      padding: 4px;
-      border-radius: 12px;
-      background: rgba(23, 15, 46, 0.9);
-      border: 1px solid rgba(192, 132, 252, 0.22);
-      margin-bottom: 10px;
-    }
-
-    .tab-btn {
-      padding: 8px 4px;
-      font-size: 11px;
-      line-height: 1.15;
-      border-radius: 9px;
-      border: none;
-      background: transparent;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .tab-btn:hover,
-    .tab-btn.active:hover,
-    .tab-btn.btn-eject {
-      transform: none !important;
+      font-size: 19px;
+      letter-spacing: 1.4px;
     }
 
     .search-wrap {
-      margin-bottom: 0;
+      max-width: 100%;
+      margin: 0;
+    }
+
+    .search-icon {
+      left: 16px;
+      width: 16px;
+      height: 16px;
+      color: #d8b4fe;
     }
 
     .search-input {
-      padding: 8px 34px 8px 32px;
-      font-size: 13px;
-      border-radius: 10px;
+      padding: 10px 40px 10px 42px;
+      border-radius: 50px;
+      background: rgba(31, 19, 60, 0.78);
+      border: 1px solid rgba(192, 132, 252, 0.26);
+      font-size: 13.5px;
+    }
+
+    .search-clear {
+      right: 10px;
+    }
+
+    /* Парящий нижний «островок» (Floating Pill Dock) */
+    .tabs {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      width: calc(100% - 28px);
+      max-width: 390px;
+      margin: 0;
+      padding: 5px;
+      border-radius: 50px;
+      background: rgba(19, 11, 40, 0.84);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(147, 51, 234, 0.25);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 4px;
+      border-radius: 40px;
+      border: none;
+      background: transparent;
+      color: rgba(216, 180, 254, 0.75);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .tab-btn:hover {
+      background: rgba(88, 28, 135, 0.35);
+      transform: none;
+      box-shadow: none;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #9333ea 0%, #6b21a8 100%);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(147, 51, 234, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .tab-btn.active:hover {
+      transform: none;
+    }
+
+    .tab-full {
+      display: none;
+    }
+
+    .tab-icon {
+      display: block;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .tab-short {
+      display: block;
+      line-height: 1;
     }
 
     /* Компактные карточки тиров с цветным бейджем в левом верхнем углу */
@@ -911,6 +989,7 @@
     .modal-overlay.bottom-sheet-overlay {
       align-items: flex-end;
       padding: 0;
+      z-index: 70;
     }
 
     .modal-box.bottom-sheet-box {
@@ -933,6 +1012,7 @@
 
     .modal-overlay:not(.bottom-sheet-overlay) {
       padding: 14px;
+      z-index: 70;
     }
 
     .modal-overlay:not(.bottom-sheet-overlay) .modal-box {
@@ -963,18 +1043,51 @@
       <h1>MC tierlist</h1>
     </div>
 
-    <div class="tabs" role="tablist">
-      <button class="tab-btn" data-tab="mk">МК</button>
-      <button class="tab-btn active" data-tab="main">Основной тир лист</button>
-      <button class="tab-btn" data-tab="pe">РЕ</button>
-      <button class="tab-btn" data-tab="clans">Топ кланов</button>
-    </div>
-
     <div class="search-wrap">
-      <span class="search-icon">🔍</span>
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      </svg>
       <input type="text" id="player-search" class="search-input" placeholder="Поиск игрока или клана..." autocomplete="off">
       <button type="button" id="search-clear" class="search-clear hidden" aria-label="Сбросить поиск">×</button>
     </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn" data-tab="mk">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+      </svg>
+      <span class="tab-full">МК</span>
+      <span class="tab-short">MK</span>
+    </button>
+    <button class="tab-btn active" data-tab="main">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+        <path d="M4 22h16"></path>
+        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+      </svg>
+      <span class="tab-full">Основной тир лист</span>
+      <span class="tab-short">ALL</span>
+    </button>
+    <button class="tab-btn" data-tab="pe">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+        <line x1="12" y1="18" x2="12.01" y2="18"></line>
+      </svg>
+      <span class="tab-full">РЕ</span>
+      <span class="tab-short">PE</span>
+    </button>
+    <button class="tab-btn" data-tab="clans">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      </svg>
+      <span class="tab-full">Топ кланов</span>
+      <span class="tab-short">CLANS</span>
+    </button>
   </div>
 
   <div id="content-area"></div>
@@ -1729,7 +1842,7 @@
     if (!modal) return;
     const box = modal.querySelector('.modal-box');
 
-    if (window.innerWidth <= 640 && modal.classList.contains('bottom-sheet-overlay')) {
+    if (window.innerWidth <= 768 && modal.classList.contains('bottom-sheet-overlay')) {
       box.style.transition = '';
       box.style.transform = '';
       box.style.opacity = '';
@@ -1768,7 +1881,7 @@
 
     // Плавно сворачиваем обратно в координаты нажатой кнопки (scale(0.2), opacity: 0) и снимаем blur
     modal.classList.remove('open');
-    if (window.innerWidth <= 640 && modal.classList.contains('bottom-sheet-overlay')) {
+    if (window.innerWidth <= 768 && modal.classList.contains('bottom-sheet-overlay')) {
       box.style.transform = '';
       box.style.opacity = '';
       return;
@@ -1924,7 +2037,7 @@
     let dragging = false;
 
     box.addEventListener('touchstart', (e) => {
-      if (window.innerWidth > 640 || !modal.classList.contains('open')) return;
+      if (window.innerWidth > 768 || !modal.classList.contains('open')) return;
       startY = e.touches[0].clientY;
       deltaY = 0;
       dragging = true;
