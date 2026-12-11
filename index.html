@@ -11,6 +11,12 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, a, input, .player-card, .clan-card.disbanded {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
@@ -43,9 +49,9 @@
   }
 
   @keyframes fall {
-    0% { transform: translateY(-10px) translateX(0px); }
-    50% { transform: translateY(50vh) translateX(15px); }
-    100% { transform: translateY(105vh) translateX(-10px); }
+    0% { transform: translate3d(0, -10px, 0); }
+    50% { transform: translate3d(15px, 50vh, 0); }
+    100% { transform: translate3d(-10px, 105vh, 0); }
   }
 
   .container {
@@ -67,9 +73,33 @@
   #content-area { order: 4; }
   .footer-actions { order: 5; }
 
+  .tab-pill,
   .tab-icon,
   .tab-short {
     display: none;
+  }
+
+  @keyframes iconPop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.24) translateY(-2px); }
+    100% { transform: scale(1); }
+  }
+
+  .anim-card.stagger-enter {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    will-change: transform, opacity;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .anim-card.stagger-enter.stagger-show {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .anim-card.idle-state {
+    will-change: auto;
   }
 
   .header {
@@ -112,11 +142,7 @@
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
-                background 0.25s ease,
-                border-color 0.25s ease,
-                box-shadow 0.25s ease,
-                color 0.25s ease;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
   }
 
   .tab-btn:hover {
@@ -167,11 +193,7 @@
   .footer-btn,
   .close-btn,
   .tg-link {
-    transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
-                background 0.25s ease,
-                border-color 0.25s ease,
-                box-shadow 0.25s ease,
-                color 0.25s ease;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
@@ -208,10 +230,7 @@
 
   /* Обычный режим после завершения полёта */
   .anim-card.idle-state {
-    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
-                border-color 0.22s ease,
-                box-shadow 0.22s ease,
-                background 0.22s ease;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
   }
 
   .tier-row {
@@ -290,10 +309,7 @@
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
-                background 0.2s ease,
-                border-color 0.2s ease,
-                box-shadow 0.2s ease;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     user-select: none;
   }
@@ -623,7 +639,7 @@
     font-size: 13px;
     font-weight: 600;
     outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
   }
 
   .search-input::placeholder {
@@ -771,10 +787,15 @@
     background: rgba(88, 28, 135, 0.55);
   }
 
-  /* Мобильная адаптация в стиле Telegram / AyuGram (до 768px), ПК остаётся прежним */
+  /* Мобильная адаптация в стиле Telegram / AyuGram (до 768px), 60–120 FPS GPU */
   @media (max-width: 768px) {
     body {
       padding: 0 12px 96px;
+    }
+
+    .snowflake {
+      box-shadow: none;
+      will-change: transform;
     }
 
     .container {
@@ -788,9 +809,9 @@
       z-index: 50;
       margin: 0 -12px 14px;
       padding: 12px 14px 12px;
-      background: rgba(13, 7, 29, 0.8);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(13, 7, 29, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(192, 132, 252, 0.18);
     }
 
@@ -818,38 +839,62 @@
     .search-input {
       padding: 10px 40px 10px 42px;
       border-radius: 50px;
-      background: rgba(31, 19, 60, 0.78);
-      border: 1px solid rgba(192, 132, 252, 0.26);
+      background: rgba(31, 19, 60, 0.85);
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      backdrop-filter: none;
       font-size: 13.5px;
+    }
+
+    .search-input:focus {
+      border-color: #c084fc;
+      box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.35);
     }
 
     .search-clear {
       right: 10px;
     }
 
-    /* Парящий нижний «островок» (Floating Pill Dock) */
+    /* Парящий нижний «островок» со скользящим индикатором */
     .tabs {
       position: fixed;
       bottom: 16px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate3d(-50%, 0, 0);
       z-index: 60;
       width: calc(100% - 28px);
       max-width: 390px;
       margin: 0;
       padding: 5px;
       border-radius: 50px;
-      background: rgba(19, 11, 40, 0.84);
-      backdrop-filter: blur(15px);
-      -webkit-backdrop-filter: blur(15px);
+      background: rgba(19, 11, 40, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(192, 132, 252, 0.3);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(147, 51, 234, 0.25);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 4px;
     }
 
+    .tab-pill {
+      display: block;
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 5px;
+      width: calc((100% - 22px) / 4);
+      border-radius: 40px;
+      background: linear-gradient(135deg, #9333ea 0%, #6b21a8 100%);
+      box-shadow: 0 0 14px rgba(147, 51, 234, 0.65);
+      will-change: transform;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 0;
+    }
+
     .tab-btn {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -858,27 +903,30 @@
       padding: 7px 4px;
       border-radius: 40px;
       border: none;
-      background: transparent;
-      color: rgba(216, 180, 254, 0.75);
+      background: transparent !important;
+      box-shadow: none !important;
+      backdrop-filter: none;
+      color: rgba(216, 180, 254, 0.72);
       font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.4px;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
     }
 
     .tab-btn:hover {
-      background: rgba(88, 28, 135, 0.35);
       transform: none;
-      box-shadow: none;
+    }
+
+    .tab-btn:active {
+      transform: scale(0.93) !important;
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, #9333ea 0%, #6b21a8 100%);
       color: #ffffff;
-      box-shadow: 0 0 18px rgba(147, 51, 234, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.35);
     }
 
-    .tab-btn.active:hover {
-      transform: none;
+    .tab-btn.active .tab-icon {
+      animation: iconPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .tab-full {
@@ -897,7 +945,7 @@
       line-height: 1;
     }
 
-    /* Компактные карточки тиров с цветным бейджем в левом верхнем углу */
+    /* Убираем тяжелый backdrop-filter с карточек при скролле на телефоне */
     .tier-list {
       gap: 10px;
     }
@@ -907,6 +955,13 @@
       min-height: auto;
       padding: 10px;
       border-radius: 14px;
+      background: rgba(23, 15, 46, 0.88);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .tier-row.idle-state:hover {
+      transform: none;
     }
 
     .tier-label {
@@ -932,6 +987,14 @@
       gap: 8px;
     }
 
+    .player-card:hover {
+      transform: none;
+    }
+
+    .player-card:active {
+      transform: scale(0.93) !important;
+    }
+
     .player-card.mobile-hidden {
       display: none;
     }
@@ -951,6 +1014,13 @@
     .clan-card {
       padding: 10px 12px;
       border-radius: 12px;
+      background: rgba(23, 15, 46, 0.88);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .clan-card.idle-state:hover {
+      transform: none;
     }
 
     .clan-left {
@@ -985,7 +1055,17 @@
       max-width: 165px;
     }
 
+    .footer-btn:active,
+    .close-btn:active {
+      transform: scale(0.93) !important;
+    }
+
     /* Bottom Sheet для профиля игрока на мобильных */
+    .modal-overlay {
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
     .modal-overlay.bottom-sheet-overlay {
       align-items: flex-end;
       padding: 0;
@@ -997,13 +1077,14 @@
       border-radius: 22px 22px 0 0;
       border-bottom: none;
       padding: 12px 18px 26px;
-      transform: translateY(100%) !important;
+      will-change: transform;
+      transform: translate3d(0, 100%, 0) !important;
       opacity: 1 !important;
-      transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1) !important;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
 
     .modal-overlay.bottom-sheet-overlay.open .modal-box.bottom-sheet-box {
-      transform: translateY(0) !important;
+      transform: translate3d(0, 0, 0) !important;
     }
 
     .sheet-handle {
@@ -1054,6 +1135,7 @@
   </div>
 
   <div class="tabs" role="tablist">
+    <div class="tab-pill" aria-hidden="true"></div>
     <button class="tab-btn" data-tab="mk">
       <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
@@ -1545,6 +1627,19 @@
   }
 
   // Переключение вкладок с плотной лентой полёта, задержкой прозрачности на 80% пути и откликом кнопок
+  function updateTabPill(activeBtn) {
+    const pill = document.querySelector('.tab-pill');
+    if (!pill || !activeBtn || window.innerWidth > 768) return;
+    const x = activeBtn.offsetLeft - 5;
+    pill.style.width = activeBtn.offsetWidth + 'px';
+    pill.style.transform = `translate3d(${x}px, 0, 0)`;
+  }
+
+  window.addEventListener('resize', () => {
+    const activeBtn = document.querySelector('.tab-btn.active');
+    if (activeBtn) updateTabPill(activeBtn);
+  });
+
   function switchTab(newTabKey, newBtn) {
     if (newTabKey === currentTab) return;
 
@@ -1556,8 +1651,19 @@
       b.classList.remove('active', 'btn-absorb', 'btn-eject');
     });
     newBtn.classList.add('active');
+    updateTabPill(newBtn);
 
     const container = document.getElementById('content-area');
+
+    if (window.innerWidth <= 768) {
+      container.style.transition = 'opacity 0.12s ease';
+      container.style.opacity = '0';
+      switchTimeout = setTimeout(() => {
+        container.style.opacity = '1';
+        renderContent(newTabKey, newBtn, false);
+      }, 115);
+      return;
+    }
     const oldCards = Array.from(container.querySelectorAll('.anim-card'));
     const spacers = Array.from(container.querySelectorAll('.retired-spacer'));
 
@@ -1600,7 +1706,7 @@
     }, collapseWait);
   }
 
-  function renderContent(tabKey, targetBtn = null) {
+  function renderContent(tabKey, targetBtn = null, instant = false) {
     currentTab = tabKey;
     const container = document.getElementById('content-area');
 
@@ -1665,6 +1771,33 @@
 
     const newCards = Array.from(container.querySelectorAll('.anim-card'));
     const activeBtn = targetBtn || document.querySelector(`.tab-btn[data-tab="${tabKey}"]`);
+    if (activeBtn) updateTabPill(activeBtn);
+
+    if (instant) {
+      newCards.forEach(card => card.classList.add('idle-state'));
+      return;
+    }
+
+    if (window.innerWidth <= 768 && newCards.length > 0) {
+      const staggerMs = 34;
+      newCards.forEach((card, idx) => {
+        card.classList.add('stagger-enter');
+        card.style.transitionDelay = `${Math.min(idx * staggerMs, 420)}ms`;
+      });
+      void container.offsetHeight;
+      requestAnimationFrame(() => {
+        newCards.forEach(card => card.classList.add('stagger-show'));
+      });
+      const totalStagger = Math.min(newCards.length * staggerMs, 420) + 360;
+      idleResetTimeout = setTimeout(() => {
+        newCards.forEach(card => {
+          card.classList.remove('stagger-enter', 'stagger-show');
+          card.classList.add('idle-state');
+          card.style.transitionDelay = '';
+        });
+      }, totalStagger);
+      return;
+    }
 
     if (activeBtn && newCards.length > 0) {
       const btnCenter = getElementCenter(activeBtn);
@@ -1908,9 +2041,10 @@
     });
   });
 
-  // Снежинки
+  // Снежинки (облегчённые на мобильных для плавных 60–120 FPS)
   const snowContainer = document.getElementById('snow-container');
-  for (let i = 0; i < 55; i++) {
+  const snowCount = window.innerWidth <= 768 ? 18 : 55;
+  for (let i = 0; i < snowCount; i++) {
     const flake = document.createElement('div');
     flake.classList.add('snowflake');
     const size = (Math.random() * 4 + 2) + 'px';
@@ -2018,14 +2152,14 @@
   searchInputEl.addEventListener('input', () => {
     searchQuery = searchInputEl.value.trim().toLowerCase();
     searchClearEl.classList.toggle('hidden', !searchQuery);
-    renderContent(currentTab, document.querySelector(`.tab-btn[data-tab="${currentTab}"]`));
+    renderContent(currentTab, document.querySelector(`.tab-btn[data-tab="${currentTab}"]`), true);
   });
 
   searchClearEl.addEventListener('click', () => {
     searchInputEl.value = '';
     searchQuery = '';
     searchClearEl.classList.add('hidden');
-    renderContent(currentTab, document.querySelector(`.tab-btn[data-tab="${currentTab}"]`));
+    renderContent(currentTab, document.querySelector(`.tab-btn[data-tab="${currentTab}"]`), true);
   });
 
   // Свайп вниз для закрытия Bottom Sheet на телефоне
