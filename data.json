@@ -176,7 +176,9 @@
   "mk": {
     "kitName": "МК",
     "tiers": {
-      "HT1": [],
+      "HT1": [
+        "bendy_demonik"
+      ],
       "LT1": [
         "vrt8",
         "itzzvoted",
