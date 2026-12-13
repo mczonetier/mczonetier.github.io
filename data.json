@@ -118,46 +118,48 @@
   "mk": {
     "kitName": "МК",
     "tiers": {
-      "HT1": [],
-      "LT1": [
-        "vrt8",
+      "HT1": [
+        "Vrt8",
         "itzzvoted",
         "manifold",
-        "net_straha",
         "bendy_demonik"
       ],
-      "HT2": [
+      "LT1": [
+        "net_straha",
         "Mustafa",
         "nikoladus7000",
         "dd_anarh_bb"
       ],
-      "LT2": [
+      "HT2": [
         "Su1cide",
         "Lik1za",
         "dvesti143t1re"
       ],
-      "HT3": [
+      "LT2": [
         "Ttexe",
         "Itzcojio",
-        "zhaba_v_bolote",
-        "garmony"
+        "zhaba_v_bolote"
       ],
-      "LT3": [
+      "HT3": [
+        "garmony",
         "Sv1nota",
         "Xxxdodoxxx",
         "Hag1scoco",
         "gabimaru777",
         "TOKHA_88009718"
       ],
-      "HT4": [
+      "LT3": [
         "Sabanay",
         "retpol221",
         "ORRNO",
         "clownpiercezazqq",
         "Devael1262"
       ],
+      "HT4": [
+        "itz behu"
+      ],
       "LT4": [
-        "Itz behu"
+        "ItzAzadKing1"
       ],
       "HT5": [
         "ItzAzadKing1"
